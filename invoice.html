@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Invoice</h1>
+    </header>
+    <nav>
+        <a href="index.html">Produk</a>
+        <a href="transaksi.html">Transaksi</a>
+        <a href="invoice.html">Invoice</a>
+        <a href="kontak.html">Kontak Kami</a>
+    </nav>
+
+    <div class="container">
+        <main class="content">
+            <div id="invoiceData">
+                <h2>Detail Pesanan</h2>
+                <p>Nama Produk: <span id="invProduk"></span></p>
+                <p>Harga: Rp<span id="invHarga"></span></p>
+                <p>Nama Pembeli: <span id="invPembeli"></span></p>
+                <p>Alamat: <span id="invAlamat"></span></p>
+                <p>Jumlah: <span id="invJumlah"></span></p>
+                <p>Total: Rp<span id="invTotal"></span></p>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Toko Online Kami</p>
+    </footer>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('transaksi'));
+        if (data) {
+            document.getElementById('invProduk').textContent = data.namaProduk;
+            document.getElementById('invHarga').textContent = data.harga;
+            document.getElementById('invPembeli').textContent = data.namaPembeli;
+            document.getElementById('invAlamat').textContent = data.alamat;
+            document.getElementById('invJumlah').textContent = data.jumlah;
+            document.getElementById('invTotal').textContent = data.harga * data.jumlah;
+        }
+    </script>
+</body>
+</html>
